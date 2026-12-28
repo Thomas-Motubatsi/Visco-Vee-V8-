@@ -46,3 +46,4 @@ Google Fonts provides the Manrope, Fraunces, and Space Mono typefaces. GSAP and 
 
 This is a static site and can be hosted on any static web host. Upload `index.html`, `style.css`, `script.js`, the logo and hero images, and all image folders while preserving their names and paths.
 # Visco-Vee-V8-
+# Visco-Vee-V8-
