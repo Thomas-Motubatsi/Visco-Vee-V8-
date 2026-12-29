@@ -1409,7 +1409,7 @@ img {
 
 .quote-page {
   min-height: calc(100vh - 180px);
-  padding: 4.5rem var(--edge);
+  padding: 7rem var(--edge) 4rem;
   display: grid;
   place-items: center;
   background:
@@ -1526,7 +1526,7 @@ img {
 
 @media (max-width: 760px) {
   .quote-page {
-    padding: 2.5rem 1.25rem;
+    padding: 6.5rem 1.25rem 2.5rem;
   }
 
   .quote-card {
@@ -1535,6 +1535,17 @@ img {
 
   .quote-form__row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .quote-card {
+    padding: 1.5rem 1rem;
+    border-radius: 20px;
+  }
+
+  .quote-form__submit {
+    width: 100%;
   }
 }
 
