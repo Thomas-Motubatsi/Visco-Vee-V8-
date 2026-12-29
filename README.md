@@ -4,7 +4,7 @@ A responsive static website for VISCO VEE, showcasing branding, printing, embroi
 
 ## Features
 
-- Responsive navigation and hero section with quote and WhatsApp links.
+- Responsive navigation and hero section with WhatsApp and a dedicated quote form.
 - Product category cards that open the related image gallery.
 - Horizontal, keyboard- and touch-scrollable image galleries with arrow controls.
 - Four-step "How It Works" section with staggered GSAP scroll animations.
@@ -19,6 +19,8 @@ py -m http.server 8000
 ```
 
 Then visit <http://localhost:8000>. Stop the server with `Ctrl+C`.
+
+The quote form submits to Formspree and works on static hosting. Configure the Formspree endpoint to deliver submissions to `sales@viscovee.online` and complete any email verification required by Formspree.
 
 The website uses relative paths for its images. Keep the image folders and filenames unchanged, or update the references in `index.html` and `script.js`.
 

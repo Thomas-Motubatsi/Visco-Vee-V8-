@@ -228,30 +228,87 @@ function scrollGallery(direction) {
   });
 }
 
-categoryCards.forEach((card) => {
-  card.addEventListener('click', (event) => {
-    event.preventDefault();
+if (overlay) {
+  categoryCards.forEach((card) => {
+    card.addEventListener('click', (event) => {
+      event.preventDefault();
 
-    const category = card.dataset.category;
-    openGallery(category, card);
+      const category = card.dataset.category;
+      openGallery(category, card);
+    });
   });
-});
 
-overlayBackdrop.addEventListener('click', closeGallery);
-overlayClose.addEventListener('click', closeGallery);
-overlayPrev.addEventListener('click', () => scrollGallery(-1));
-overlayNext.addEventListener('click', () => scrollGallery(1));
+  overlayBackdrop.addEventListener('click', closeGallery);
+  overlayClose.addEventListener('click', closeGallery);
+  overlayPrev.addEventListener('click', () => scrollGallery(-1));
+  overlayNext.addEventListener('click', () => scrollGallery(1));
 
-document.addEventListener('keydown', (event) => {
-  if (!overlay.classList.contains('is-open')) return;
+  document.addEventListener('keydown', (event) => {
+    if (!overlay.classList.contains('is-open')) return;
 
-  if (event.key === 'Escape') {
-    closeGallery();
-  } else if (event.key === 'ArrowLeft') {
+    if (event.key === 'Escape') {
+      closeGallery();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      scrollGallery(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      scrollGallery(1);
+    }
+  });
+}
+
+const quoteForm = document.getElementById('quoteForm');
+
+if (quoteForm) {
+  quoteForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    scrollGallery(-1);
-  } else if (event.key === 'ArrowRight') {
-    event.preventDefault();
-    scrollGallery(1);
-  }
-});
+
+    const status = document.getElementById('quoteStatus');
+    const submitButton = quoteForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+    status.textContent = '';
+
+    fetch(quoteForm.action, {
+      method: 'POST',
+      body: new FormData(quoteForm),
+      headers: { 'Accept': 'application/json' },
+      credentials: 'same-origin'
+    })
+      .then(async (response) => {
+        const responseText = await response.text();
+        let result;
+
+        try {
+          result = JSON.parse(responseText);
+        } catch {
+          throw new Error(
+            'The form service returned an unexpected response. Please try again later.'
+          );
+        }
+
+        if (!response.ok) {
+          const serviceMessage = result.errors?.map((error) => error.message).join(' ');
+          throw new Error(serviceMessage || result.error || result.message || 'Unable to send your quote request.');
+        }
+        status.classList.add('is-success');
+        status.textContent = result.ok
+          ? 'Thank you. Your quote request has been sent.'
+          : (result.message || 'Thank you. Your quote request has been sent.');
+        quoteForm.reset();
+      })
+      .catch((error) => {
+        status.classList.remove('is-success');
+        if (error instanceof TypeError) {
+          status.textContent = 'Could not connect to the form service. Check your connection and try again.';
+        } else {
+          status.textContent = error.message || 'Unable to send your quote request.';
+        }
+      })
+      .finally(() => {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit quote request';
+      });
+  });
+}
