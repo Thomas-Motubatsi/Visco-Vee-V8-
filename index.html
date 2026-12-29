@@ -27,8 +27,7 @@
       <a href="#home" class="brand"><img src="logoV.jpeg" alt="VISCO VEE" class="brand__logo"></a>
       <nav class="site-nav" id="siteNav">
         <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#portfolio">Portfolio</a>
+        <a href="#categories">Explore</a>
         <a href="#contact">Contact</a>
       </nav>
       <a href="#contact" class="header-cta">Get a quote <span aria-hidden="true">→</span></a>
@@ -62,13 +61,13 @@
       </div>
     </section>
 
-    <section class="section category-section">
+    <section class="section category-section" id="categories">
       <div class="section__head">
         <h2>What Are You Looking For?</h2>
         <p>Choose a category to explore our services and products.</p>
       </div>
       <div class="category-grid">
-        <a href="#portfolio" class="category-card" data-category="workwear">
+        <a href="#categories" class="category-card" data-category="workwear">
           <div class="category-card__media"><img src="Workwear photos/Workwear1.jpeg" alt=""><span>Workwear</span></div>
           <div class="category-card__body">
             <h3>Workwear & Uniforms</h3>
@@ -76,7 +75,7 @@
             <span>Explore</span>
           </div>
         </a>
-        <a href="#portfolio" class="category-card" data-category="printing-services">
+        <a href="#categories" class="category-card" data-category="printing-services">
           <div class="category-card__media"><img src="Print services photos/Printing services photo1.jpeg" alt=""><span>Printing Services</span></div>
           <div class="category-card__body">
             <h3>Printing Services</h3>
@@ -84,7 +83,7 @@
             <span>Explore</span>
           </div>
         </a>
-        <a href="#portfolio" class="category-card" data-category="marketing">
+        <a href="#categories" class="category-card" data-category="marketing">
           <div class="category-card__media"><img src="Marketing Materials photos/Marketing Materials Phots1.jpeg" alt=""><span>Marketing</span></div>
           <div class="category-card__body">
             <h3>Marketing Material</h3>
@@ -92,7 +91,7 @@
             <span>Explore</span>
           </div>
         </a>
-        <a href="#portfolio" class="category-card" data-category="plain-apparel">
+        <a href="#categories" class="category-card" data-category="plain-apparel">
           <div class="category-card__media"><img src="Plain apparel/Plain apparel1.jpeg" alt=""><span>Plain Apparel</span></div>
           <div class="category-card__body">
             <h3>Unbranded clothes</h3>
@@ -101,7 +100,7 @@
             <span>Explore</span>
           </div>
         </a>
-        <a href="#portfolio" class="category-card" data-category="machines">
+        <a href="#categories" class="category-card" data-category="machines">
           <div class="category-card__media"><img src="Machine Photos/Machine photo1.jpeg" alt=""><span>Machines</span></div>
           <div class="category-card__body">
             <h3>Printing Machines</h3>
@@ -112,6 +111,24 @@
       </div>
     </section>
 
+    <div class="portfolio-overlay" id="portfolioOverlay" aria-hidden="true">
+      <div class="overlay-backdrop" id="overlayBackdrop"></div>
+      <div class="overlay-panel" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+        <button class="overlay-close" id="overlayClose" aria-label="Close gallery">×</button>
+        <div class="overlay-header">
+          <span class="overlay-category" id="overlayCategory"></span>
+          <h3 class="overlay-title" id="overlayTitle"></h3>
+        </div>
+        <div class="overlay-controls" aria-label="Gallery controls">
+          <button type="button" id="overlayPrev" aria-label="Scroll to previous images">←</button>
+          <button type="button" id="overlayNext" aria-label="Scroll to next images">→</button>
+        </div>
+        <div class="overlay-grid" id="overlayGrid"></div>
+      </div>
+    </div>
+
+    <!-- Temporarily disabled at the user's request. -->
+    <!--
     <section class="section service-section" id="services">
       <div class="section__head">
         <h2>Everything Your Brand Needs</h2>
@@ -167,54 +184,7 @@
         </article>
       </div>
     </section>
-
-    <section class="section portfolio-section" id="portfolio">
-      <div class="section__head">
-        <h2>Bringing Brands To Life</h2>
-        <p>Discover our recent work across branding, printing, embroidery and workwear solutions.</p>
-      </div>
-      <div class="portfolio-grid">
-        <article class="portfolio-card reveal" data-category="workwear" data-title="Workwear" data-subtitle="Corporate Uniforms">
-          <img src="Workwear photos/Workwear1.jpeg" alt="Safety workwear footwear">
-          <div class="portfolio-card__meta"><span>Workwear</span><strong>Corporate Uniforms</strong></div>
-        </article>
-        <article class="portfolio-card reveal" data-category="machines" data-title="Machines" data-subtitle="Printing Equipment">
-          <img src="Machine Photos/Machine photo1.jpeg" alt="Heat press printing machine">
-          <div class="portfolio-card__meta"><span>Machines</span><strong>Print Equipment</strong></div>
-        </article>
-        <article class="portfolio-card reveal" data-category="marketing" data-title="Marketing Materials" data-subtitle="Branded Collateral">
-          <img src="Marketing Materials photos/Marketing Materials Phots1.jpeg" alt="Branded marketing materials">
-          <div class="portfolio-card__meta"><span>Marketing</span><strong>Custom Collateral</strong></div>
-        </article>
-        <article class="portfolio-card reveal" data-category="plain-apparel" data-title="Plain Apparel" data-subtitle="T-shirts & Caps">
-          <img src="Plain apparel/Plain apparel1.jpeg" alt="Plain apparel">
-          <div class="portfolio-card__meta"><span>Plain Apparel</span><strong>Unbranded Clothing</strong></div>
-        </article>
-        <article class="portfolio-card reveal" data-category="printing-services" data-title="Printing Services" data-subtitle="Sublimation & Large Format">
-          <img src="Print services photos/Printing services photo1.jpeg" alt="Finished print work">
-          <div class="portfolio-card__meta"><span>Printing</span><strong>Finished Print Work</strong></div>
-        </article>
-      </div>
-      <div class="portfolio-footer">
-        <a href="#" class="button button--ghost">View full portfolio</a>
-      </div>
-
-      <div class="portfolio-overlay" id="portfolioOverlay" aria-hidden="true">
-        <div class="overlay-backdrop" id="overlayBackdrop"></div>
-        <div class="overlay-panel" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
-          <button class="overlay-close" id="overlayClose" aria-label="Close gallery">×</button>
-          <div class="overlay-header">
-            <span class="overlay-category" id="overlayCategory"></span>
-            <h3 class="overlay-title" id="overlayTitle"></h3>
-          </div>
-          <div class="overlay-controls" aria-label="Gallery controls">
-            <button type="button" id="overlayPrev" aria-label="Scroll to previous images">←</button>
-            <button type="button" id="overlayNext" aria-label="Scroll to next images">→</button>
-          </div>
-          <div class="overlay-grid" id="overlayGrid"></div>
-        </div>
-      </div>
-    </section>
+    -->
 
     <section class="section values-section">
       <div class="section__head">
@@ -295,7 +265,7 @@
       <div>
         <h4>Quick Links</h4>
         <a href="#home">Home</a>
-        <a href="#services">Services</a>
+        <a href="#categories">Explore</a>
         <a href="#contact">Contact</a>
       </div>
       <div>

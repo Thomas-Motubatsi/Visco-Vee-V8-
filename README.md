@@ -6,8 +6,7 @@ A responsive static website for VISCO VEE, showcasing branding, printing, embroi
 
 - Responsive navigation and hero section with quote and WhatsApp links.
 - Product category cards that open the related image gallery.
-- Alternating, editorial-style service rows with product photography.
-- Portfolio cards with a horizontal, keyboard- and touch-scrollable image gallery.
+- Horizontal, keyboard- and touch-scrollable image galleries with arrow controls.
 - Four-step "How It Works" section with staggered GSAP scroll animations.
 - Mobile-friendly layouts and reduced-motion support.
 
@@ -27,9 +26,9 @@ The website uses relative paths for its images. Keep the image folders and filen
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Page content, navigation, service rows, portfolio, and gallery dialog |
+| `index.html` | Page content, navigation, categories, process steps, and gallery dialog |
 | `style.css` | Visual design, responsive layouts, and CSS animations |
-| `script.js` | Navigation behavior, gallery controls, and scroll animations |
+| `script.js` | Navigation behavior, category gallery controls, and scroll animations |
 | `Background1.jpg` | Hero workshop image |
 | `logoV.jpeg` | VISCO VEE logo and site icon |
 | `Machine Photos/` | Printing machine images |

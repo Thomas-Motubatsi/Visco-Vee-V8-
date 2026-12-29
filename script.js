@@ -81,7 +81,7 @@ if (window.gsap && window.ScrollTrigger) {
   }
 }
 
-const categoryCards = document.querySelectorAll('.portfolio-card, .category-card');
+const categoryCards = document.querySelectorAll('.category-card');
 const overlay = document.getElementById('portfolioOverlay');
 const overlayBackdrop = document.getElementById('overlayBackdrop');
 const overlayClose = document.getElementById('overlayClose');
@@ -230,9 +230,7 @@ function scrollGallery(direction) {
 
 categoryCards.forEach((card) => {
   card.addEventListener('click', (event) => {
-    if (card.classList.contains('category-card')) {
-      event.preventDefault();
-    }
+    event.preventDefault();
 
     const category = card.dataset.category;
     openGallery(category, card);
