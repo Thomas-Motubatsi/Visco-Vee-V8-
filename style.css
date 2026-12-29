@@ -347,9 +347,6 @@ img {
   margin: 1.8rem 0 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: auto;
-  grid-auto-flow: column;
-  align-items: start;
   gap: 0.8rem;
 }
 
@@ -1120,6 +1117,13 @@ img {
 
   .hero__visual {
     width: min(100%, 720px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero__image:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 0.4rem);
+    justify-self: center;
   }
 
   .values-grid,
@@ -1188,12 +1192,20 @@ img {
   }
 
   .hero__visual {
+    grid-template-columns: 1fr;
     gap: 0.6rem;
   }
 
   .hero__image {
+    width: min(100%, 460px);
     border-width: 3px;
     border-radius: 18px;
+    justify-self: center;
+  }
+
+  .hero__image:last-child {
+    grid-column: auto;
+    width: min(100%, 460px);
   }
 
   .hero__visual-label {
