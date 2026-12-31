@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261231-about-image-v2">
+  <link rel="stylesheet" href="style.css?v=20261231-services">
 </head>
 <body>
   <header class="site-header">
@@ -27,7 +27,16 @@
       <a href="#home" class="brand"><img src="Logo2.png" alt="VISCO VEE" class="brand__logo"></a>
       <nav class="site-nav" id="siteNav">
         <a href="#home">Home</a>
-        <a href="#categories">Services</a>
+        <details class="site-nav__dropdown">
+          <summary>Services</summary>
+          <div class="site-nav__submenu">
+            <a href="Uniforms.html">Uniforms</a>
+            <a href="Printing.html">Printing</a>
+            <a href="Branding.html">Branding</a>
+            <a href="Marketing%20Materials.html">Marketing Materials</a>
+            <a href="Branding%20Equipment.html">Branding Equipment</a>
+          </div>
+        </details>
         <a href="form.html">Contact</a>
       </nav>
       <a href="form.html" class="header-cta">Get a quote <span aria-hidden="true">→</span></a>
@@ -234,7 +243,7 @@
       <div>
         <h4>Quick Links</h4>
         <a href="#home">Home</a>
-        <a href="#categories">Explore</a>
+        <a href="Uniforms.html">Services</a>
         <a href="form.html">Get a quote</a>
         <a href="terms.html">Terms and conditions</a>
         <button class="footer__button" type="button" data-cookie-settings>Cookie settings</button>

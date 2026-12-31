@@ -105,11 +105,68 @@ img {
   gap: clamp(1rem, 2.4vw, 2rem);
 }
 
+.site-nav__dropdown {
+  position: relative;
+}
+
+.site-nav__dropdown summary {
+  color: rgba(8, 0, 0, 0.9);
+  font-size: 0.9rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.site-nav__dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-nav__dropdown summary::after {
+  margin-left: 0.4rem;
+  content: "▾";
+  font-size: 0.75em;
+}
+
+.site-nav__dropdown summary:hover,
+.site-nav__dropdown summary:focus-visible {
+  color: var(--accent);
+}
+
+.site-nav__submenu {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% + 0.8rem);
+  left: -0.8rem;
+  min-width: 220px;
+  padding: 0.5rem;
+  display: grid;
+  gap: 0.15rem;
+  border: 1px solid rgba(18, 58, 145, 0.13);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 16px 36px rgba(7, 28, 66, 0.16);
+  backdrop-filter: blur(14px);
+}
+
 .site-nav a {
   color: rgba(8, 0, 0, 0.9);
   font-size: 0.9rem;
   font-weight: 600;
   transition: color 0.2s ease;
+}
+
+.site-nav__submenu a {
+  padding: 0.6rem 0.75rem;
+  border-radius: 9px;
+  color: var(--blue-900);
+  white-space: nowrap;
+}
+
+.site-nav__submenu a:hover,
+.site-nav__submenu a:focus-visible {
+  background: var(--surface-blue);
+  color: var(--blue-700);
 }
 
 .site-nav a[href="form.html"] {
@@ -122,6 +179,7 @@ img {
 }
 
 .site-nav a:focus-visible,
+.site-nav__dropdown summary:focus-visible,
 .header-cta:focus-visible,
 .button:focus-visible,
 .nav-toggle:focus-visible {
@@ -604,6 +662,79 @@ img {
 .category-card__body > span::after {
   margin-left: 0.35rem;
   content: '→';
+}
+
+.service-page {
+  min-height: calc(100vh - 180px);
+  padding: 7.5rem var(--edge) 4rem;
+}
+
+.service-page__inner {
+  width: min(100%, var(--container));
+  margin: 0 auto;
+}
+
+.service-banner {
+  position: relative;
+  min-height: clamp(250px, 34vw, 430px);
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: var(--blue-900);
+  isolation: isolate;
+}
+
+.service-banner::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 21, 52, 0.42), rgba(5, 21, 52, 0.24));
+  content: "";
+}
+
+.service-banner__image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.service-banner__title {
+  margin: 0;
+  padding: 1rem;
+  color: #fff;
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-align: center;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.36);
+}
+
+.service-page__intro {
+  max-width: 800px;
+  margin-bottom: 2rem;
+}
+
+.service-page__intro > p:last-child {
+  max-width: 720px;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.service-detail-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.service-page__cta {
+  margin-top: 2rem;
 }
 
 .service-section {
@@ -1315,6 +1446,10 @@ img {
   .values-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .service-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 860px) {
@@ -1357,6 +1492,35 @@ img {
   .site-nav a:focus-visible {
     background: var(--surface-blue);
     color: var(--blue-700);
+  }
+
+  .site-nav__dropdown {
+    width: 100%;
+  }
+
+  .site-nav__dropdown summary {
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+  }
+
+  .site-nav__dropdown[open] summary {
+    background: var(--surface-blue);
+    color: var(--blue-700);
+  }
+
+  .site-nav__submenu {
+    position: static;
+    min-width: 0;
+    padding: 0.2rem 0 0 0.65rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .site-nav__submenu a {
+    white-space: normal;
   }
 
   .header-cta {
@@ -1422,6 +1586,10 @@ img {
 @media (max-width: 680px) {
   .brand__logo {
     height: 4rem;
+  }
+
+  .service-detail-grid {
+    grid-template-columns: 1fr;
   }
 
   .header-cta {

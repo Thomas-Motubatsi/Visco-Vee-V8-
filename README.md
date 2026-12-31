@@ -10,6 +10,7 @@ A responsive static website for VISCO VEE, showcasing branding, printing, embroi
 - Four-step "How It Works" section with staggered GSAP scroll animations.
 - Mobile-friendly layouts and reduced-motion support.
 - Opt-in Google Analytics and Google Tag Manager, including campaign-attributed visits and scroll-depth events.
+- A Services dropdown linking to dedicated Uniforms, Printing, Branding, Marketing Materials, and Branding Equipment pages.
 
 ## Run locally
 
@@ -35,12 +36,15 @@ The website uses relative paths for its images. Keep the image folders and filen
 | `style.css` | Visual design, responsive layouts, and CSS animations |
 | `script.js` | Navigation, category gallery controls, scroll animations, and consent-aware analytics |
 | `terms.html` | Formatted Terms and Conditions page |
+| `Uniforms.html`, `Printing.html`, `Branding.html` | Service detail pages |
+| `Marketing Materials.html`, `Branding Equipment.html` | Service detail pages |
 | `Terms and conditions.txt` | Source text for the published terms |
 | `ViscoVee.mp4` | Muted, looping hero background video |
 | `banner.jpeg` | Homepage printing services banner |
 | `who we are1.jpeg` | About Visco Vee section image |
 | `Background1.jpg` | Hero workshop image |
 | `logoV.jpeg` | VISCO VEE logo and site icon |
+| `Banners/` | Service-page banner images |
 | `Machine Photos/` | Printing machine images |
 | `Marketing Materials photos/` | Marketing and branded materials |
 | `Plain apparel/` | Plain apparel images |
@@ -53,6 +57,6 @@ Google Fonts provides the Manrope, Fraunces, and Space Mono typefaces. GSAP and 
 
 ## Deployment
 
-This is a static site and can be hosted on any static web host. Upload `index.html`, `form.html`, `terms.html`, `style.css`, `script.js`, `ViscoVee.mp4`, `banner.jpeg`, `who we are1.jpeg`, the logo and hero images, and all image folders while preserving their names and paths.
+This is a static site and can be hosted on any static web host. Upload `index.html`, `form.html`, `terms.html`, `Uniforms.html`, `Printing.html`, `Branding.html`, `Marketing Materials.html`, `Branding Equipment.html`, `style.css`, `script.js`, `ViscoVee.mp4`, `banner.jpeg`, `who we are1.jpeg`, the logo and hero images, and all image folders (including `Banners/`) while preserving their names and paths.
 # Visco-Vee-V8-
 # Visco-Vee-V8-
