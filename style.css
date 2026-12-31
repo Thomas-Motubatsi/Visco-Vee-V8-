@@ -930,6 +930,40 @@ img {
   padding-top: 1.5rem;
 }
 
+.about-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-bottom: 4rem;
+}
+
+.about-section__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.about-section__content h2 {
+  margin: 0 0 1rem;
+  color: var(--blue-900);
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.about-section__content p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.about-section__content p:last-child {
+  margin-bottom: 0;
+}
+
 .values-grid article,
 .process-grid article {
   min-height: 195px;
@@ -1348,6 +1382,16 @@ img {
   .values-grid,
   .process-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-section {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .about-section__image {
+    max-width: 640px;
   }
 
   .cta-card {
