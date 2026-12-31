@@ -189,6 +189,8 @@ img {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   max-width: none;
   min-height: min(810px, 100vh);
   margin: 0;
@@ -197,15 +199,57 @@ img {
   grid-template-columns: 1fr;
   align-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 92% 10%, rgba(86, 145, 231, 0.16), transparent 34%),
-    linear-gradient(135deg, #f8faff 0%, #edf4ff 100%);
+  background: #071c42;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 28, 66, 0.72), rgba(7, 28, 66, 0.28) 62%, rgba(7, 28, 66, 0.08));
+  content: "";
+}
+
+.hero__background-video {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+}
+
+.promo-banner {
+  width: min(calc(100% - 2 * var(--edge)), var(--container));
+  margin: 1.5rem auto 0;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.promo-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.category-section:empty {
+  display: none;
 }
 
 .hero__content {
+  position: relative;
+  z-index: 1;
   width: min(100%, 1220px);
   margin: 0 auto;
   text-align: left;
+}
+
+.hero .eyebrow,
+.hero h1,
+.hero__description {
+  color: #ffffff;
 }
 
 .eyebrow {
@@ -221,10 +265,10 @@ img {
 
 .hero h1 {
   margin: 0;
-  color: #000000;
-  font-family: "Segoe UI Black", "Segoe UI", Arial, sans-serif;
+  color: #ffffff;
+  font-family: var(--body);
   font-size: clamp(3rem, 5.3vw, 5rem);
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.02;
 }
@@ -232,10 +276,10 @@ img {
 .hero__description {
   max-width: 520px;
   margin: 1.35rem 0 0;
-  color: var(--blue-900);
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  color: white;
+  font-family: var(--body);
   font-size: clamp(1.1rem, 1.7vw, 1.35rem);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.45;
 }
 
@@ -283,6 +327,7 @@ img {
   align-items: flex-start;
   flex-direction: column;
   gap: 0.15rem;
+  font-weight: 600;
   cursor: default;
 }
 
@@ -294,7 +339,7 @@ img {
   color: #ffffff;
   font-family: var(--mono);
   font-size: 0.62rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.08em;
   line-height: 1.4;
   text-transform: none;
@@ -309,6 +354,17 @@ img {
 .button--ghost:hover {
   border-color: var(--blue-700);
   background: #ffffff;
+}
+
+.hero .button--ghost {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(7, 28, 66, 0.34);
+  color: #ffffff;
+}
+
+.hero .button--ghost:hover {
+  border-color: #ffffff;
+  background: rgba(7, 28, 66, 0.62);
 }
 
 .hero__stats {
@@ -870,6 +926,10 @@ img {
   margin: 0 auto 2rem;
 }
 
+.values-section {
+  padding-top: 1.5rem;
+}
+
 .values-grid article,
 .process-grid article {
   min-height: 195px;
@@ -1029,6 +1089,23 @@ img {
   color: var(--accent);
 }
 
+.footer__button {
+  display: block;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.footer__button:hover {
+  color: var(--accent);
+}
+
 .footer__fine {
   grid-column: 1 / -1;
   margin: 1rem 0 0;
@@ -1037,6 +1114,148 @@ img {
   color: rgba(255, 255, 255, 0.62);
   font-size: 0.78rem;
   text-align: center;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner {
+  position: fixed;
+  z-index: 20;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 16px 48px rgba(7, 28, 66, 0.2);
+}
+
+.cookie-banner__copy h2 {
+  margin: 0 0 0.25rem;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.cookie-banner__copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.cookie-banner__copy a {
+  color: var(--blue-700);
+  font-weight: 700;
+}
+
+.cookie-banner__status:not(:empty) {
+  margin-top: 0.35rem;
+  color: #a12b35;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.6rem;
+}
+
+.cookie-banner__button {
+  min-height: 42px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--blue-700);
+  border-radius: 8px;
+  background: var(--blue-700);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cookie-banner__button--secondary {
+  background: #ffffff;
+  color: var(--blue-700);
+}
+
+.terms-page {
+  width: min(100% - 2 * var(--edge), 980px);
+  margin: 0 auto;
+  padding: 8.5rem 0 4rem;
+}
+
+.terms-page h1 {
+  margin: 0 0 0.5rem;
+  color: var(--blue-900);
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.terms-page__effective-date {
+  margin: 0 0 2rem;
+  color: var(--muted);
+}
+
+.terms-content {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.terms-content h2 {
+  margin: 2rem 0 0.75rem;
+  color: var(--blue-900);
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.terms-content h2:first-child {
+  margin-top: 0;
+}
+
+.terms-content h3 {
+  margin: 1.2rem 0 0.4rem;
+  color: var(--blue-800);
+  font-size: 1rem;
+}
+
+.terms-content p,
+.terms-content li {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.terms-content p {
+  margin: 0.6rem 0;
+}
+
+.terms-content ul,
+.terms-content ol {
+  margin: 0.6rem 0 0.9rem;
+  padding-left: 1.5rem;
+}
+
+@media (max-width: 680px) {
+  .cookie-banner {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1rem;
+  }
+
+  .cookie-banner__actions {
+    flex-direction: column-reverse;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -1552,6 +1771,10 @@ img {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero__background-video {
+    display: none;
   }
 
   *,

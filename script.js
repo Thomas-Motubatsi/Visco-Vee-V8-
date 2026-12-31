@@ -1,6 +1,129 @@
 const navToggle = document.getElementById('navToggle');
 const siteNav = document.getElementById('siteNav');
 
+const analyticsMeasurementId = 'G-D70KZB4T0S';
+const tagManagerId = 'GTM-MF2V8JWT';
+const analyticsConsentKey = 'visco-vee-analytics-consent';
+const cookieBanner = document.getElementById('cookieBanner');
+const cookieBannerStatus = document.getElementById('cookieBannerStatus');
+let analyticsInitialized = false;
+let analyticsAllowed = false;
+const trackedScrollDepth = new Set();
+
+function updateAnalyticsConsent(isAllowed) {
+  analyticsAllowed = isAllowed;
+
+  if (window.gtag) {
+    window.gtag('consent', 'update', {
+      analytics_storage: isAllowed ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  }
+
+  if (!isAllowed) return;
+  if (analyticsInitialized) {
+    trackScrollDepth();
+    return;
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+  window.gtag('consent', 'update', {
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+  window.gtag('js', new Date());
+  window.gtag('config', analyticsMeasurementId, { send_page_view: false });
+
+  const googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = `https://www.googletagmanager.com/gtag/js?id=${analyticsMeasurementId}`;
+  document.head.appendChild(googleTag);
+
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  const tagManager = document.createElement('script');
+  tagManager.async = true;
+  tagManager.src = `https://www.googletagmanager.com/gtm.js?id=${tagManagerId}`;
+  document.head.appendChild(tagManager);
+
+  analyticsInitialized = true;
+  window.gtag('event', 'page_view', {
+    page_title: document.title,
+    page_location: window.location.href,
+    page_referrer: document.referrer
+  });
+  trackScrollDepth();
+}
+
+function saveAnalyticsConsent(isAllowed) {
+  try {
+    window.localStorage.setItem(analyticsConsentKey, isAllowed ? 'granted' : 'denied');
+  } catch {
+    cookieBannerStatus.textContent = 'Your choice could not be saved in this browser. Analytics will remain disabled.';
+    return;
+  }
+
+  cookieBanner.hidden = true;
+  cookieBannerStatus.textContent = '';
+  updateAnalyticsConsent(isAllowed);
+}
+
+function trackScrollDepth() {
+  if (!analyticsAllowed || !analyticsInitialized || !window.gtag) return;
+
+  const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const scrollPercent = scrollableHeight > 0
+    ? Math.floor((window.scrollY / scrollableHeight) * 100)
+    : 100;
+
+  [25, 50, 75, 90, 100].forEach((threshold) => {
+    const key = `${window.location.pathname}:${threshold}`;
+    if (scrollPercent >= threshold && !trackedScrollDepth.has(key)) {
+      trackedScrollDepth.add(key);
+      window.gtag('event', 'scroll_depth', { percent_scrolled: threshold });
+    }
+  });
+}
+
+if (cookieBanner) {
+  let savedConsent = null;
+  try {
+    savedConsent = window.localStorage.getItem(analyticsConsentKey);
+  } catch {
+    cookieBannerStatus.textContent = 'Analytics is off because this browser does not allow saving your privacy choice.';
+  }
+
+  if (savedConsent === 'granted') {
+    updateAnalyticsConsent(true);
+  } else if (savedConsent !== 'denied') {
+    cookieBanner.hidden = false;
+  }
+
+  document.getElementById('acceptAnalytics').addEventListener('click', () => saveAnalyticsConsent(true));
+  document.getElementById('rejectAnalytics').addEventListener('click', () => saveAnalyticsConsent(false));
+  document.querySelectorAll('[data-cookie-settings]').forEach((button) => {
+    button.addEventListener('click', () => {
+      cookieBanner.hidden = false;
+      document.getElementById('acceptAnalytics').focus();
+    });
+  });
+
+  window.addEventListener('scroll', trackScrollDepth, { passive: true });
+  window.addEventListener('resize', trackScrollDepth);
+}
+
 if (navToggle && siteNav) {
   const setNavOpen = (isOpen) => {
     siteNav.classList.toggle('is-open', isOpen);
@@ -296,6 +419,9 @@ if (quoteForm) {
         status.textContent = result.ok
           ? 'Thank you. Your quote request has been sent.'
           : (result.message || 'Thank you. Your quote request has been sent.');
+        if (analyticsAllowed && window.gtag) {
+          window.gtag('event', 'generate_lead', { form_name: 'quote_request' });
+        }
         quoteForm.reset();
       })
       .catch((error) => {

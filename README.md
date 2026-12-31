@@ -9,6 +9,7 @@ A responsive static website for VISCO VEE, showcasing branding, printing, embroi
 - Horizontal, keyboard- and touch-scrollable image galleries with arrow controls.
 - Four-step "How It Works" section with staggered GSAP scroll animations.
 - Mobile-friendly layouts and reduced-motion support.
+- Opt-in Google Analytics and Google Tag Manager, including campaign-attributed visits and scroll-depth events.
 
 ## Run locally
 
@@ -22,6 +23,8 @@ Then visit <http://localhost:8000>. Stop the server with `Ctrl+C`.
 
 The quote form submits to Formspree and works on static hosting. Configure the Formspree endpoint to deliver submissions to `sales@viscovee.online` and complete any email verification required by Formspree.
 
+Analytics tags load only after a visitor allows analytics cookies. Consent is saved in the browser, and advertising/remarketing storage remains denied. GA4 tracks page views, quote-form submissions, and scroll depth (25%, 50%, 75%, 90%, and 100%). Add campaign parameters such as `utm_source`, `utm_medium`, and `utm_campaign` to advertising links to distinguish paid campaign visits. The GTM container may also send GA4 events if configured to do so; avoid configuring duplicate page-view or event tags there.
+
 The website uses relative paths for its images. Keep the image folders and filenames unchanged, or update the references in `index.html` and `script.js`.
 
 ## Project files
@@ -30,7 +33,11 @@ The website uses relative paths for its images. Keep the image folders and filen
 | --- | --- |
 | `index.html` | Page content, navigation, categories, process steps, and gallery dialog |
 | `style.css` | Visual design, responsive layouts, and CSS animations |
-| `script.js` | Navigation behavior, category gallery controls, and scroll animations |
+| `script.js` | Navigation, category gallery controls, scroll animations, and consent-aware analytics |
+| `terms.html` | Formatted Terms and Conditions page |
+| `Terms and conditions.txt` | Source text for the published terms |
+| `ViscoVee.mp4` | Muted, looping hero background video |
+| `banner.jpeg` | Homepage printing services banner |
 | `Background1.jpg` | Hero workshop image |
 | `logoV.jpeg` | VISCO VEE logo and site icon |
 | `Machine Photos/` | Printing machine images |
@@ -45,6 +52,6 @@ Google Fonts provides the Manrope, Fraunces, and Space Mono typefaces. GSAP and 
 
 ## Deployment
 
-This is a static site and can be hosted on any static web host. Upload `index.html`, `style.css`, `script.js`, the logo and hero images, and all image folders while preserving their names and paths.
+This is a static site and can be hosted on any static web host. Upload `index.html`, `form.html`, `terms.html`, `style.css`, `script.js`, `ViscoVee.mp4`, `banner.jpeg`, the logo and hero images, and all image folders while preserving their names and paths.
 # Visco-Vee-V8-
 # Visco-Vee-V8-
