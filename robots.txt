@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thomas-motubatsi.github.io/Visco-Vee-V8-/sitemap.xml

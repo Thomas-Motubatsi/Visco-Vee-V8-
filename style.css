@@ -279,11 +279,9 @@ img {
 }
 
 .promo-banner {
-  width: min(calc(100% - 2 * var(--edge)), var(--container));
-  margin: 1.5rem auto 0;
+  width: 100%;
+  margin: 1.5rem 0 0;
   overflow: hidden;
-  border-radius: 18px;
-  box-shadow: var(--shadow);
 }
 
 .promo-banner img {
@@ -611,6 +609,30 @@ img {
   transition: transform 0.4s ease;
 }
 
+.uniforms-included .category-card__media {
+  min-height: 0;
+  padding: 0;
+  display: block;
+}
+
+.uniforms-included .category-card__media img {
+  position: static;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.uniforms-included .category-card__media span {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+}
+
+.uniforms-included .category-card:hover .category-card__media img {
+  transform: none;
+}
+
 .category-card:hover .category-card__media img {
   transform: scale(1.04);
 }
@@ -789,6 +811,174 @@ img {
 
 .service-detail-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.branding-methods,
+.equipment-items {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4rem);
+}
+
+.branding-method,
+.equipment-item {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.branding-method__visual,
+.equipment-item__visual {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.branding-method__visual img,
+.equipment-item__visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.branding-method__visual {
+  aspect-ratio: auto;
+}
+
+.branding-method__visual img {
+  height: auto;
+  object-fit: contain;
+}
+
+.branding-method__content,
+.equipment-item__content {
+  align-self: center;
+}
+
+.branding-method__content h3,
+.equipment-item__content h3 {
+  margin: 0 0 0.7rem;
+  color: var(--blue-900);
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.branding-method__content p,
+.equipment-item__content p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.branding-method__content p + p,
+.equipment-item__content p + p {
+  margin-top: 0.9rem;
+}
+
+.equipment-item {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.equipment-item__visual {
+  width: min(100%, 620px);
+  aspect-ratio: auto;
+  justify-self: center;
+}
+
+.equipment-item__visual img {
+  height: auto;
+  object-fit: contain;
+}
+
+.equipment-item__content {
+  width: min(100%, 760px);
+  justify-self: center;
+  text-align: center;
+}
+
+.equipment-item__content p {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.uniform-details {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4rem);
+}
+
+.uniform-detail {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.uniform-detail__visual {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.uniform-detail__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.uniform-detail__content {
+  align-self: center;
+}
+
+.uniform-detail__content h3 {
+  margin: 0 0 0.7rem;
+  color: var(--blue-900);
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.uniform-detail__content h4 {
+  margin: 1rem 0 0.4rem;
+  color: var(--blue-900);
+  font-size: 1rem;
+}
+
+.uniform-detail__content p,
+.uniform-detail__content ul {
+  max-width: 620px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.uniform-detail__content ul {
+  margin-top: 0.4rem;
+  padding-left: 1.2rem;
+}
+
+.uniform-detail__content li + li {
+  margin-top: 0.25rem;
 }
 
 .service-section {
@@ -1655,6 +1845,17 @@ img {
     grid-template-columns: 1fr;
   }
 
+  .branding-method,
+  .equipment-item,
+  .uniform-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .branding-method__visual,
+  .equipment-item__visual {
+    width: min(100%, 640px);
+  }
+
   .header-cta {
     display: none;
   }
@@ -1895,6 +2096,11 @@ img {
   .category-card {
     display: grid;
     grid-template-columns: 0.85fr 1fr;
+  }
+
+  .uniforms-included .category-card {
+    display: flex;
+    flex-direction: column;
   }
 
   .category-card__media {

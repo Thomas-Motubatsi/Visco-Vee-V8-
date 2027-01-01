@@ -11,6 +11,8 @@ A responsive static website for VISCO VEE, showcasing branding, printing, embroi
 - Mobile-friendly layouts and reduced-motion support.
 - Opt-in Google Analytics and Google Tag Manager, including campaign-attributed visits and scroll-depth events.
 - A Services dropdown linking to dedicated Uniforms, Printing, Branding, Marketing Materials, and Branding Equipment pages.
+- Search metadata, canonical URLs, social sharing tags, and an organization schema on the homepage.
+- Crawler guidance in `robots.txt` and a site URL index in `sitemap.xml`.
 
 ## Run locally
 
@@ -38,6 +40,7 @@ The website uses relative paths for its images. Keep the image folders and filen
 | `terms.html` | Formatted Terms and Conditions page |
 | `Uniforms.html`, `Printing.html`, `Branding.html` | Service detail pages |
 | `Marketing Materials.html`, `Branding Equipment.html` | Service detail pages |
+| `robots.txt`, `sitemap.xml` | Search crawler rules and canonical page index |
 | `Terms and conditions.txt` | Source text for the published terms |
 | `ViscoVee.mp4` | Muted, looping hero background video |
 | `banner.jpeg` | Homepage printing services banner |
@@ -57,6 +60,8 @@ Google Fonts provides the Manrope, Fraunces, and Space Mono typefaces. GSAP and 
 
 ## Deployment
 
-This is a static site and can be hosted on any static web host. Upload `index.html`, `form.html`, `terms.html`, `Uniforms.html`, `Printing.html`, `Branding.html`, `Marketing Materials.html`, `Branding Equipment.html`, `style.css`, `script.js`, `ViscoVee.mp4`, `banner.jpeg`, `who we are1.jpeg`, the logo and hero images, and all image folders (including `Banners/`) while preserving their names and paths.
+This is a static site and can be hosted on any static web host. Upload `index.html`, `form.html`, `terms.html`, `Uniforms.html`, `Printing.html`, `Branding.html`, `Marketing Materials.html`, `Branding Equipment.html`, `robots.txt`, `sitemap.xml`, `style.css`, `script.js`, `ViscoVee.mp4`, `banner.jpeg`, `who we are1.jpeg`, the logo and hero images, and all image folders (including `Banners/`) while preserving their names and paths.
+
+Canonical page URLs, social share URLs, and the sitemap currently use `https://thomas-motubatsi.github.io/Visco-Vee-V8-/`. Update these URLs in the HTML files, `robots.txt`, and `sitemap.xml` if the site moves to a different primary domain.
 # Visco-Vee-V8-
 # Visco-Vee-V8-
