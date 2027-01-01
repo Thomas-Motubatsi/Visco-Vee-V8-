@@ -202,6 +202,10 @@ img {
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
+.header-cta--mobile {
+  display: none;
+}
+
 .header-cta:hover {
   background: var(--blue-800);
   border-color: var(--blue-800);
@@ -1780,6 +1784,24 @@ img {
     margin-left: auto;
   }
 
+  .site-header__inner > .header-cta {
+    display: none;
+  }
+
+  .site-nav a.header-cta--mobile {
+    display: inline-flex;
+    justify-content: center;
+    margin: 0.45rem 0.25rem 0.25rem;
+    color: #ffffff;
+  }
+
+  .site-nav a.header-cta--mobile:hover,
+  .site-nav a.header-cta--mobile:focus-visible {
+    background: var(--blue-800);
+    border-color: var(--blue-800);
+    color: #ffffff;
+  }
+
   .nav-toggle {
     display: inline-block;
   }
@@ -1854,10 +1876,6 @@ img {
   .branding-method__visual,
   .equipment-item__visual {
     width: min(100%, 640px);
-  }
-
-  .header-cta {
-    display: none;
   }
 
   .hero {
